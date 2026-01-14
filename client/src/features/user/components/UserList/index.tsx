@@ -1,4 +1,6 @@
 import { useMyUserStore } from "../../store/useMyUserStore.ts";
+// Assure-toi d'importer le nouveau composant (ajuste le chemin selon où tu l'as créé)
+import { UserAvatar } from "../UserAvatar/UserAvatar.tsx";
 
 export type UserListProps = {
     users: {
@@ -9,14 +11,13 @@ export type UserListProps = {
 }
 
 export function UserList({ users }: UserListProps){
-    //j'utilise mon store que j'ai crée à l'avance pour faire la relation entre mon DrawArea et userlist
     const drawingUsers = useMyUserStore((state) => state.drawingUsers);
 
     return (
         <div className="flex flex-col gap-3">
-      <span className="font-bold">
-        Liste des utilisateurs: <div className="badge badge-soft badge-info">{users.length}</div>
-      </span>
+            <span className="font-bold">
+                Liste des utilisateurs: <div className="badge badge-soft badge-info">{users.length}</div>
+            </span>
 
             <ul className="list bg-base-100 rounded-box shadow-md">
                 {users.length > 0 ?
@@ -25,13 +26,23 @@ export function UserList({ users }: UserListProps){
 
                         return (
                             <li className="list-row items-center" key={user.id}>
-                                <div><img className="size-8 rounded-box" src={user.avatar} alt={user.username} /></div>
+                                <div>
+                                    {/* --- MODIFICATION ICI --- */}
+                                    {/* On remplace <img> par <UserAvatar /> */}
+                                    <UserAvatar
+                                        username={user.username}
+                                        avatar={user.avatar}
+                                        className="size-8"
+                                    />
+                                    {/* ------------------------- */}
+                                </div>
+
                                 <div className="flex flex-1 items-center justify-between">
                                     <div className="text-xs uppercase font-semibold">{user.username}</div>
-                                    {/*quand un utilisateur dessine ça affiche "dessine" à coté de l'utilisateur*/}
+
                                     {isDrawing && (
-                                        <div className="flex items-center  ">
-                                            <span className="p-2 bg-gray-100 text-blue-500 rounded-2xl" >Dessine ...</span>
+                                        <div className="flex items-center">
+                                            <span className="p-2 bg-gray-100 text-blue-500 rounded-2xl">Dessine ...</span>
                                         </div>
                                     )}
                                 </div>

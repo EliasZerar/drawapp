@@ -30,7 +30,8 @@ export function DrawArea() {
      * On utilise des refs ici, car on ne veut surtout pas provoquer de re-render à chaque fois qu'on a une modification de tracé
      * Ici, on va donc pouvoir stocker les informations dont on a besoin, sans provoquer aucun re-rendu
      */
-    const {addUserDrawing, removeUserDrawing} = useMyUserStore(); //j'utilise la destructuration pour récupérer de useMyUserstore addUserDrawing et removeUserDrawing
+    //j'utilise la destructuration pour récupérer de useMyUserstore addUserDrawing et removeUserDrawing
+    const {addUserDrawing, removeUserDrawing} = useMyUserStore();
 
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
